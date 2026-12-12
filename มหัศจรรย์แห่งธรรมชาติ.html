@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มหัศจรรย์แห่งธรรมชาติ (Nature Wonders)</title>
+    <!-- โหลด Tailwind CSS และ Google Fonts (Prompt) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // ตั้งค่า Tailwind CSS สำหรับฟอนต์ Prompt และโทนสีธรรมชาติ
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f4f7f5',
+                            100: '#d8f3dc',
+                            200: '#b7e4c7',
+                            300: '#95d5b2',
+                            400: '#74c69d',
+                            500: '#52b788',
+                            600: '#40916c',
+                            700: '#2d6a4f',
+                            800: '#1b4332',
+                            900: '#081c15',
+                            950: '#040f0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-forest-50 text-forest-900 dark:bg-forest-900 dark:text-forest-50 transition-colors duration-300 antialiased selection:bg-forest-500 selection:text-white">
+
+    <!-- 1. แถบนำทางด้านบน (Navbar) -->
+    <nav class="fixed top-0 left-0 right-0 z-40 bg-white/85 dark:bg-forest-900/85 backdrop-blur-md border-b border-forest-200/60 dark:border-forest-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- โลโก้เว็บไซต์และป้ายชื่อเจ้าของเว็บ -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-forest-600 to-forest-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-base sm:text-lg leading-none tracking-tight text-forest-800 dark:text-forest-100">Nature Wonders</span>
+                        <span class="text-[11px] text-forest-600 dark:text-forest-400 font-normal">มหัศจรรย์แห่งธรรมชาติ</span>
+                    </div>
+                </a>
+                <!-- ป้ายชื่อเจ้าของเว็บ WARINSA GOMEZRA -->
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-100/90 dark:bg-forest-800/90 border border-forest-300/60 dark:border-forest-700 text-forest-800 dark:text-forest-200 text-xs font-medium tracking-wide shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>
+                    By WARINSA GOMEZRA
+                </span>
+            </div>
+
+            <!-- เมนูลัดสำหรับหน้าจอขนาดกลางขึ้นไป -->
+            <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-forest-700 dark:text-forest-200">
+                <a href="#ecosystems" class="hover:text-forest-500 dark:hover:text-forest-400 transition-colors">ระบบนิเวศสำคัญ</a>
+                <a href="#forest-heritage" class="hover:text-forest-500 dark:hover:text-forest-400 transition-colors">ป่าแอมะซอนและป่าไทย</a>
+                <a href="#underwater-world" class="hover:text-forest-500 dark:hover:text-forest-400 transition-colors">โลกใต้ท้องทะเล</a>
+                <a href="#did-you-know" class="hover:text-forest-500 dark:hover:text-forest-400 transition-colors">ข้อเท็จจริงน่ารู้</a>
+            </div>
+
+            <!-- ปุ่มสลับโหมดกลางวัน / กลางคืน -->
+            <button id="theme-toggle" type="button" aria-label="สลับโหมดกลางวันและกลางคืน" class="flex items-center gap-2 px-4 py-2 rounded-full bg-forest-100 hover:bg-forest-200 dark:bg-forest-800 dark:hover:bg-forest-700 text-forest-800 dark:text-forest-100 text-sm font-medium transition-all shadow-sm cursor-pointer active:scale-95">
+                <!-- ไอคอนพระอาทิตย์ (แสดงในโหมดกลางคืน) -->
+                <svg id="sun-icon" class="w-4 h-4 hidden text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+                </svg>
+                <!-- ไอคอนพระจันทร์ (แสดงในโหมดกลางวัน) -->
+                <svg id="moon-icon" class="w-4 h-4 text-forest-700" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                </svg>
+                <span id="theme-text">โหมดกลางคืน</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 2. ส่วนหัวเว็บไซต์ (Hero Section) -->
+    <header class="relative pt-16 min-h-[75vh] flex items-center justify-center text-center px-4 overflow-hidden">
+        <!-- ภาพพื้นหลังป่าไม้ -->
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80" 
+             onerror="this.src='https://placehold.co/1600x900/1b4332/ffffff?text=Nature+Wonders'"
+             alt="ป่าไม้อันอุดมสมบูรณ์" 
+             class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
+        <!-- เลเยอร์ไล่ระดับสีเพื่อให้อ่านตัวอักษรชัดเจน -->
+        <div class="absolute inset-0 bg-gradient-to-b from-forest-950/75 via-forest-900/65 to-forest-950/90"></div>
+
+        <!-- ข้อความส่วนหัว -->
+        <div class="relative z-10 max-w-3xl mx-auto py-16">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-forest-500/20 border border-forest-300/30 text-forest-100 text-sm font-medium backdrop-blur-md">
+                <span>🌿</span>
+                <span>เรียนรู้สมดุลของโลกและรักษ์สิ่งแวดล้อม</span>
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight leading-tight drop-shadow-lg">
+                มหัศจรรย์แห่งธรรมชาติ
+            </h1>
+            <p class="text-base sm:text-xl text-forest-100/95 font-light leading-relaxed mb-7 max-w-2xl mx-auto">
+                ออกเดินทางสำรวจความงดงามและความหลากหลายทางชีวภาพของระบบนิเวศสำคัญบนโลก ตั้งแต่ผืนป่าแอมะซอน ผืนป่ามรดกโลกในประเทศไทย ห้วงมหาสมุทรลึก ไปจนถึงเทือกเขาสูงเสียดฟ้า
+            </p>
+
+            <!-- เครดิตผู้สร้างสรรค์ในส่วน Hero Section -->
+            <div class="mb-9 flex justify-center">
+                <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 border border-white/25 backdrop-blur-md text-forest-50 text-xs sm:text-sm font-light tracking-wider shadow-lg">
+                    <svg class="w-4 h-4 text-forest-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <span>สร้างสรรค์และเรียบเรียงโดย <strong class="font-semibold text-white tracking-widest">WARINSA GOMEZRA</strong></span>
+                </div>
+            </div>
+
+            <a href="#ecosystems" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-forest-500 hover:bg-forest-400 text-forest-950 font-semibold text-base transition-all shadow-xl hover:shadow-forest-500/40 transform hover:-translate-y-1">
+                <span>เริ่มสำรวจระบบนิเวศ</span>
+                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        
+        <!-- 3. ส่วนแสดงระบบนิเวศที่สำคัญของโลก -->
+        <section id="ecosystems" class="scroll-mt-24">
+            <div class="text-center mb-14">
+                <span class="text-forest-600 dark:text-forest-400 font-semibold text-sm tracking-wider uppercase">World Ecosystems</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-800 dark:text-forest-100 mt-1 mb-4">
+                    ระบบนิเวศที่สำคัญของโลก
+                </h2>
+                <div class="w-20 h-1.5 bg-forest-500 mx-auto rounded-full mb-5"></div>
+                <p class="text-forest-700/85 dark:text-forest-300/85 max-w-2xl mx-auto text-base sm:text-lg font-light">
+                    คลิกที่ปุ่ม <span class="font-medium text-forest-700 dark:text-forest-200">"อ่านรายละเอียดเพิ่มเติม"</span> บนการ์ดแต่ละใบ เพื่อเจาะลึกข้อมูลความสำคัญและจุดเด่นทางนิเวศวิทยาของแต่ละพื้นที่
+                </p>
+            </div>
+
+            <!-- กริดแสดงการ์ดระบบนิเวศทั้ง 7 แห่ง -->
+            <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3.2 ส่วนเจาะลึกป่าแอมะซอนและผืนป่าในประเทศไทย (Amazon & Thailand Forests Spotlight) -->
+        <section id="forest-heritage" class="scroll-mt-24 mt-24">
+            <div class="text-center mb-12">
+                <span class="text-forest-600 dark:text-forest-400 font-semibold text-sm tracking-wider uppercase">Forest Heritage Spotlight</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-800 dark:text-forest-100 mt-1 mb-4">
+                    มหัศจรรย์ป่าแอมะซอนและผืนป่าในประเทศไทย
+                </h2>
+                <div class="w-20 h-1.5 bg-forest-500 mx-auto rounded-full mb-5"></div>
+                <p class="text-forest-700/85 dark:text-forest-300/85 max-w-2xl mx-auto text-base sm:text-lg font-light">
+                    เปรียบเทียบและทำความรู้จักกับผืนป่าฝนเขตร้อนที่ใหญ่ที่สุดในโลกอย่าง <span class="font-medium text-forest-700 dark:text-forest-200">ป่าแอมะซอน</span> และผืนป่ามรดกโลกอันทรงคุณค่าใน <span class="font-medium text-forest-700 dark:text-forest-200">ประเทศไทย</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- การ์ดเจาะลึกป่าแอมะซอน (Amazon Rainforest) -->
+                <div class="rounded-3xl overflow-hidden bg-white dark:bg-forest-800 border border-forest-200/80 dark:border-forest-700/80 shadow-xl flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.src='https://placehold.co/1000x600/1b4332/ffffff?text=Amazon+Rainforest'"
+                             alt="แม่น้ำและผืนป่าแอมะซอน"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/35 to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500 text-forest-950 text-xs font-bold shadow">
+                                <span>🌎 อเมริกาใต้ (9 ประเทศ)</span>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-5 left-6 right-6">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white">ป่าแอมะซอน (Amazon Rainforest)</h3>
+                            <p class="text-emerald-200 text-xs sm:text-sm mt-1">ผืนป่าฝนเขตร้อนที่ใหญ่และอุดมสมบูรณ์ที่สุดในโลก</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                        <p class="text-forest-700 dark:text-forest-200 text-sm sm:text-base font-light leading-relaxed">
+                            ครอบคลุมพื้นที่ลุ่มแม่น้ำแอมะซอนกว่า <strong class="font-semibold text-forest-800 dark:text-white">5.5 ล้านตารางกิโลเมตร</strong> (ใหญ่กว่าประเทศไทยกว่า 10 เท่า) มีแม่น้ำแอมะซอนที่ปล่อยน้ำจืดลงสู่มหาสมุทรคิดเป็น 20% ของน้ำจืดทั้งหมดบนโลก และทำหน้าที่เป็นแหล่งกักเก็บคาร์บอนขนาดมหึมาที่ช่วยชะลอวิกฤตสภาพภูมิอากาศโลก
+                        </p>
+
+                        <!-- สถิติเด่นป่าแอมะซอน -->
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="rounded-2xl bg-forest-50 dark:bg-forest-900/70 p-3.5 border border-forest-200/60 dark:border-forest-700/60">
+                                <span class="block text-lg sm:text-xl font-bold text-forest-700 dark:text-emerald-400">390,000+</span>
+                                <span class="text-[11px] sm:text-xs text-forest-600 dark:text-forest-300">ล้านต้นไม้</span>
+                            </div>
+                            <div class="rounded-2xl bg-forest-50 dark:bg-forest-900/70 p-3.5 border border-forest-200/60 dark:border-forest-700/60">
+                                <span class="block text-lg sm:text-xl font-bold text-forest-700 dark:text-emerald-400">10%</span>
+                                <span class="text-[11px] sm:text-xs text-forest-600 dark:text-forest-300">สายพันธุ์สัตว์โลก</span>
+                            </div>
+                            <div class="rounded-2xl bg-forest-50 dark:bg-forest-900/70 p-3.5 border border-forest-200/60 dark:border-forest-700/60">
+                                <span class="block text-lg sm:text-xl font-bold text-forest-700 dark:text-emerald-400">16,000+</span>
+                                <span class="text-[11px] sm:text-xs text-forest-600 dark:text-forest-300">ชนิดพันธุ์ไม้</span>
+                            </div>
+                        </div>
+
+                        <!-- สิ่งมีชีวิตเด่น -->
+                        <div class="pt-2 border-t border-forest-200/60 dark:border-forest-700/60">
+                            <span class="block text-xs font-semibold text-forest-600 dark:text-forest-400 uppercase tracking-wider mb-2.5">🐆 สัตว์ป่าและพืชพรรณสัญลักษณ์:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">เสือจากัวร์</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">โลมาสีชมพูแอมะซอน</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">นกแก้วมาคอว์</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">สลอธสามนิ้ว</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">บัวกระด้งยักษ์</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การ์ดเจาะลึกผืนป่าในประเทศไทย (Forests of Thailand) -->
+                <div class="rounded-3xl overflow-hidden bg-white dark:bg-forest-800 border border-forest-200/80 dark:border-forest-700/80 shadow-xl flex flex-col">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1000&q=80"
+                             onerror="this.src='https://placehold.co/1000x600/2d6a4f/ffffff?text=Forests+of+Thailand'"
+                             alt="ผืนป่าและธรรมชาติในประเทศไทย"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/35 to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400 text-forest-950 text-xs font-bold shadow">
+                                <span>🇹🇭 ประเทศไทย (เอเชียตะวันออกเฉียงใต้)</span>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-5 left-6 right-6">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white">ผืนป่าในประเทศไทย (Forests of Thailand)</h3>
+                            <p class="text-amber-200 text-xs sm:text-sm mt-1">จุดบรรจบของเขตชีวภูมิศาสตร์และผืนป่ามรดกโลกทางธรรมชาติ</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                        <p class="text-forest-700 dark:text-forest-200 text-sm sm:text-base font-light leading-relaxed">
+                            ประเทศไทยมีพื้นที่ป่าไม้ประมาณ <strong class="font-semibold text-forest-800 dark:text-white">31.5% ของพื้นที่ประเทศ</strong> โดดเด่นด้วยการเป็นรอยต่อของเขตพันธุ์พืชและสัตว์ถึง 3 เขต ทำให้มีความหลากหลายสูง ทั้งป่าดิบชื้นภาคใต้ ป่าเบญจพรรณ ป่าเต็งรัง ป่าสนเขา และป่าชายเลน รวมถึงมี <strong class="font-semibold text-forest-800 dark:text-white">มรดกโลกทางธรรมชาติถึง 3 แห่ง</strong>
+                        </p>
+
+                        <!-- รายชื่อกลุ่มป่ามรดกโลกและป่าสำคัญของไทย -->
+                        <div class="space-y-2.5">
+                            <div class="rounded-2xl bg-forest-50 dark:bg-forest-900/70 p-3.5 border border-forest-200/60 dark:border-forest-700/60 flex items-start gap-3">
+                                <span class="text-lg">🏆</span>
+                                <div>
+                                    <h4 class="font-semibold text-forest-800 dark:text-forest-100 text-xs sm:text-sm">เขตรักษาพันธุ์สัตว์ป่าทุ่งใหญ่นเรศวร-ห้วยขาแข้ง</h4>
+                                    <p class="text-xs text-forest-600 dark:text-forest-300 font-light mt-0.5">มรดกโลกแห่งแรกของไทย ผืนป่าตะวันตกที่สมบูรณ์ที่สุดในเอเชียแผ่นดินใหญ่</p>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl bg-forest-50 dark:bg-forest-900/70 p-3.5 border border-forest-200/60 dark:border-forest-700/60 flex items-start gap-3">
+                                <span class="text-lg">🏔️</span>
+                                <div>
+                                    <h4 class="font-semibold text-forest-800 dark:text-forest-100 text-xs sm:text-sm">กลุ่มป่าดงพญาเย็น-เขาใหญ่ และกลุ่มป่าแก่งกระจาน</h4>
+                                    <p class="text-xs text-forest-600 dark:text-forest-300 font-light mt-0.5">มรดกโลกทางธรรมชาติ แหล่งต้นน้ำสำคัญและถิ่นอาศัยของสัตว์ป่าหายาก</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- สิ่งมีชีวิตเด่นในป่าไทย -->
+                        <div class="pt-2 border-t border-forest-200/60 dark:border-forest-700/60">
+                            <span class="block text-xs font-semibold text-forest-600 dark:text-forest-400 uppercase tracking-wider mb-2.5">🐘 สัตว์ป่าสงวนและพรรณไม้หายากของไทย:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">ช้างป่าและกระทิง</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">เสือโคร่งอินโดจีน</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">นกเงือกกรามช้าง</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">สมเสร็จและเลียงผา</span>
+                                <span class="px-3 py-1 rounded-full bg-forest-100 dark:bg-forest-700/70 text-forest-800 dark:text-forest-100 text-xs font-medium">บัวผุด (เขาสก)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5 ส่วนสำรวจความลับใต้ท้องทะเลลึก (Underwater Wonders & Ocean Zones) -->
+        <section id="underwater-world" class="scroll-mt-24 mt-24">
+            <div class="rounded-3xl overflow-hidden bg-gradient-to-br from-sky-950 via-cyan-950 to-forest-950 text-white shadow-2xl border border-cyan-800/40">
+                <!-- ส่วนหัวของโซนใต้ท้องทะเล -->
+                <div class="relative p-8 sm:p-12 lg:p-14 border-b border-cyan-800/40 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1600&q=80"
+                         onerror="this.src='https://placehold.co/1600x600/083344/ffffff?text=Underwater+Wonders'"
+                         alt="โลกใต้ท้องทะเลและแนวปะการัง"
+                         class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity">
+                    <div class="absolute inset-0 bg-gradient-to-r from-sky-950/95 via-cyan-950/85 to-transparent"></div>
+
+                    <div class="relative z-10 max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 text-xs sm:text-sm font-medium mb-4 backdrop-blur-sm">
+                            <span>🌊 เจาะลึกอาณาจักรสีคราม (Marine & Deep-Sea Exploration)</span>
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                            สำรวจความลับใต้ท้องทะเล
+                        </h2>
+                        <p class="text-cyan-100/90 text-base sm:text-lg font-light leading-relaxed">
+                            พื้นที่กว่า 95% ของมหาสมุทรลึกยังคงเป็นปริศนาที่มนุษย์ยังสำรวจไม่ถึง คลิกเลือก <span class="font-medium text-cyan-300">ระดับความลึกของมหาสมุทร</span> ด้านล่างเพื่อดูการเปลี่ยนแปลงของแสง อุณหภูมิ และสิ่งมีชีวิตมหัศจรรย์ในแต่ละชั้นความลึก
+                        </p>
+                    </div>
+                </div>
+
+                <!-- แถบปุ่มเลือกชั้นความลึกของมหาสมุทร (Interactive Depth Tabs) -->
+                <div class="p-6 sm:p-10 lg:p-12">
+                    <div id="ocean-zone-tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                        <!-- ปุ่มแท็บจะถูกสร้างด้วย JavaScript -->
+                    </div>
+
+                    <!-- กล่องแสดงรายละเอียดของชั้นความลึกที่เลือก -->
+                    <div id="ocean-zone-display" class="rounded-2xl bg-white/5 border border-cyan-700/40 backdrop-blur-md p-6 sm:p-8 transition-all duration-300">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <!-- รูปภาพประจำชั้นความลึก -->
+                            <div class="lg:col-span-5 relative h-60 sm:h-72 rounded-2xl overflow-hidden shadow-lg border border-cyan-600/30">
+                                <img id="zone-img" src="" alt="" class="w-full h-full object-cover transition-all duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-sky-950/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-medium text-cyan-200">
+                                    <span id="zone-depth-badge" class="px-3 py-1 rounded-full bg-cyan-950/90 border border-cyan-500/40"></span>
+                                    <span id="zone-light-badge" class="px-3 py-1 rounded-full bg-sky-900/90 border border-sky-400/30"></span>
+                                </div>
+                            </div>
+
+                            <!-- ข้อมูลรายละเอียดทางวิทยาศาสตร์และสิ่งมีชีวิต -->
+                            <div class="lg:col-span-7 space-y-5">
+                                <div>
+                                    <span id="zone-eng-name" class="text-cyan-400 text-xs sm:text-sm font-semibold tracking-wider uppercase"></span>
+                                    <h3 id="zone-title" class="text-2xl sm:text-3xl font-bold text-white mt-1"></h3>
+                                </div>
+                                <p id="zone-desc" class="text-cyan-100/90 text-sm sm:text-base font-light leading-relaxed"></p>
+
+                                <!-- ค่าสถานะสิ่งแวดล้อม -->
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                                    <div class="rounded-xl bg-cyan-950/70 border border-cyan-800/60 p-3.5">
+                                        <span class="block text-xs text-cyan-300/80 mb-1">📏 ช่วงความลึก</span>
+                                        <span id="zone-depth-stat" class="font-semibold text-white text-sm sm:text-base"></span>
+                                    </div>
+                                    <div class="rounded-xl bg-cyan-950/70 border border-cyan-800/60 p-3.5">
+                                        <span class="block text-xs text-cyan-300/80 mb-1">🌡️ อุณหภูมิน้ำเฉลี่ย</span>
+                                        <span id="zone-temp-stat" class="font-semibold text-white text-sm sm:text-base"></span>
+                                    </div>
+                                    <div class="rounded-xl bg-cyan-950/70 border border-cyan-800/60 p-3.5">
+                                        <span class="block text-xs text-cyan-300/80 mb-1">🏋️ แรงดันน้ำ</span>
+                                        <span id="zone-pressure-stat" class="font-semibold text-white text-sm sm:text-base"></span>
+                                    </div>
+                                </div>
+
+                                <!-- สิ่งมีชีวิตเด่นในชั้นความลึกนี้ -->
+                                <div class="pt-2">
+                                    <span class="block text-xs font-semibold text-cyan-300 uppercase tracking-wider mb-2.5">🐠 สิ่งมีชีวิตเด่นที่พบในเขตนี้:</span>
+                                    <div id="zone-creatures" class="flex flex-wrap gap-2">
+                                        <!-- แท็กสิ่งมีชีวิตจะถูกสร้างด้วย JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ส่วนข้อเท็จจริงน่ารู้ (Did You Know?) -->
+        <section id="did-you-know" class="scroll-mt-24 mt-24 relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-700 via-forest-800 to-forest-900 dark:from-forest-800 dark:to-forest-950 text-white p-8 sm:p-12 lg:p-14 shadow-2xl border border-forest-600/30">
+            <!-- วงกลมแสงตกแต่งพื้นหลัง -->
+            <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-forest-400/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-forest-500/15 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-500/30 border border-forest-400/30 text-forest-100 text-sm font-medium mb-4">
+                        <span>💡 ข้อเท็จจริงน่ารู้ (Did You Know?)</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold mb-4 text-white">
+                        ความลับอันน่าทึ่งของธรรมชาติรอบตัวเรา
+                    </h3>
+                    <p id="fact-text" class="text-forest-100 text-base sm:text-lg font-light leading-relaxed min-h-[4.5rem] flex items-center justify-center lg:justify-start">
+                        ต้นไม้ใหญ่เพียง 1 ต้น สามารถดูดซับก๊าซคาร์บอนไดออกไซด์ได้เฉลี่ย 9-15 กิโลกรัมต่อปี และช่วยลดอุณหภูมิรอบๆ ตัวมันได้มากถึง 2-4 องศาเซลเซียส
+                    </p>
+                </div>
+
+                <!-- ปุ่มสุ่มเกร็ดความรู้ใหม่ -->
+                <button id="next-fact-btn" type="button" class="shrink-0 inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-white text-forest-900 hover:bg-forest-100 font-semibold transition-all shadow-lg cursor-pointer active:scale-95">
+                    <svg id="refresh-icon" class="w-5 h-5 text-forest-700 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>สุ่มเกร็ดความรู้อื่น</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. ส่วนท้ายเว็บไซต์ (Footer) -->
+    <footer class="bg-forest-800 dark:bg-forest-950 text-forest-200 border-t border-forest-700/50 dark:border-forest-800/80 py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="text-2xl">🌱</span>
+                <div>
+                    <p class="font-semibold text-white text-base">มหัศจรรย์แห่งธรรมชาติ (Nature Wonders)</p>
+                    <p class="text-forest-300/80 text-xs mt-0.5">เว็บไซต์เพื่อการเรียนรู้ระบบนิเวศและการอนุรักษ์สิ่งแวดล้อม</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="text-forest-200 font-medium">
+                    © 2026 มหัศจรรย์แห่งธรรมชาติ (Nature Wonders) | ออกแบบและพัฒนาโดย <span class="text-forest-300 font-semibold tracking-wider">WARINSA GOMEZRA</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- หน้าต่างป๊อปอัปแสดงรายละเอียดเชิงลึก (Modal) -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- พื้นหลังโปร่งแสงเบลอ -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-forest-950/75 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- กล่องเนื้อหา Modal -->
+        <div class="relative z-10 w-full max-w-2xl bg-white dark:bg-forest-800 rounded-3xl overflow-hidden shadow-2xl border border-forest-200 dark:border-forest-700 transform transition-all max-h-[90vh] flex flex-col">
+            <!-- รูปภาพส่วนหัว Modal -->
+            <div class="relative h-56 sm:h-64 shrink-0">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                
+                <!-- ปุ่มปิดด้านบนขวา -->
+                <button id="close-modal-top" type="button" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer backdrop-blur-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+
+                <!-- ป้ายหมวดหมู่และชื่อระบบนิเวศ -->
+                <div class="absolute bottom-5 left-6 right-6">
+                    <span id="modal-tag" class="inline-block px-3.5 py-1 rounded-full bg-forest-500 text-forest-950 text-xs font-semibold mb-2 shadow-sm"></span>
+                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white drop-shadow"></h3>
+                </div>
+            </div>
+
+            <!-- เนื้อหารายละเอียดที่เลื่อนอ่านได้ -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-forest-800 dark:text-forest-100">
+                <p id="modal-desc" class="text-base sm:text-lg leading-relaxed text-forest-700 dark:text-forest-200 font-light"></p>
+                
+                <div class="bg-forest-50 dark:bg-forest-900/70 rounded-2xl p-5 sm:p-6 border border-forest-200/80 dark:border-forest-700/80">
+                    <h4 class="font-semibold text-forest-800 dark:text-forest-100 mb-3.5 flex items-center gap-2 text-base sm:text-lg">
+                        <span>✨ จุดเด่นและความสำคัญทางนิเวศวิทยา</span>
+                    </h4>
+                    <ul id="modal-highlights" class="space-y-3 text-sm sm:text-base text-forest-700 dark:text-forest-300">
+                        <!-- รายการจุดเด่นจะถูกเติมด้วย JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ส่วนท้าย Modal -->
+            <div class="px-6 py-4 bg-forest-50/90 dark:bg-forest-900/90 border-t border-forest-200/70 dark:border-forest-700/70 flex justify-end shrink-0">
+                <button id="close-modal-bottom" type="button" class="px-6 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-medium transition-colors cursor-pointer">
+                    ปิดหน้าต่าง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- สคริปต์ควบคุมการทำงานทั้งหมด -->
+    <script>
+        // ข้อมูลระบบนิเวศทั้ง 7 แห่ง (เพิ่มป่าแอมะซอนและผืนป่าในประเทศไทย)
+        const ecosystemsData = [
+            {
+                id: 'rainforest',
+                tag: 'ผืนป่าเขตร้อน',
+                title: 'ป่าดิบชื้น (Rainforest)',
+                shortDesc: 'เปรียบเสมือน "ปอดของโลก" แม้ครอบคลุมพื้นที่เพียง 6% ของผิวโลก แต่เป็นแหล่งอาศัยของสิ่งมีชีวิตมากกว่าครึ่งหนึ่งของโลก',
+                image: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=800&q=80',
+                fallbackImage: 'https://placehold.co/800x500/2d6a4f/ffffff?text=Rainforest',
+                fullDesc: 'ป่าดิบชื้นเขตร้อนเป็นระบบนิเวศที่มีความหลากหลายทางชีวภาพสูงที่สุดบนพื้นดิน มีปริมาณน้ำฝนชุกตลอดทั้งปีและมีโครงสร้างเรือนยอดไม้ซับซ้อนหลายระดับชั้น ตั้งแต่ชั้นเรือนยอดสูงสุดลงมาจนถึงพื้นป่าที่ชุ่มชื้นและอุดมด้วยจุลินทรีย์',
+                highlights: [
+                    'ช่วยดูดซับก๊าซคาร์บอนไดออกไซด์ปริมาณมหาศาลและปลดปล่อยออกซิเจนสู่ชั้นบรรยากาศ',
+                    'เป็นแหล่งค้นพบสมุนไพรและสารออกฤทธิ์ทางยารักษาโรคสมัยใหม่มากกว่า 25% ของโลก',
+                    'ช่วยรักษาสมดุลวัฏจักรน้ำ ควบคุมความชื้น และป้องกันการพังทลายของหน้าดิน'
+                ]
+            },
+            {
+                id: 'amazon',
+                tag: 'ป่าฝนใหญ่ที่สุดในโลก',
+                title: 'ป่าแอมะซอน (Amazon Rainforest)',
+                shortDesc: 'ผืนป่าฝนเขตร้อนขนาดมหึมาในทวีปอเมริกาใต้ ครอบคลุม 9 ประเทศ เป็นบ้านของสัตว์และพืชกว่า 10% ของสายพันธุ์ทั้งหมดบนโลก',
+                image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80',
+                fallbackImage: 'https://placehold.co/800x500/1b4332/ffffff?text=Amazon+Rainforest',
+                fullDesc: 'ป่าแอมะซอนครอบคลุมพื้นที่กว่า 5.5 ล้านตารางกิโลเมตร ส่วนใหญ่อยู่ในประเทศบราซิล เปรู และโคลอมเบีย มีต้นไม้กว่า 3.9 แสนล้านต้น ทำหน้าที่สร้าง "แม่น้ำลอยฟ้า" (Flying Rivers) จากไอน้ำที่ต้นไม้คายออกมาหล่อเลี้ยงฝนทั่วทวีปอเมริกาใต้',
+                highlights: [
+                    'กักเก็บคาร์บอนไดออกไซด์ไว้ในมวลชีวภาพกว่า 150-200 พันล้านตัน ช่วยชะลอภาวะโลกร้อน',
+                    'มีแม่น้ำแอมะซอนเป็นเส้นเลือดใหญ่ ซึ่งเป็นถิ่นอาศัยของโลมาสีชมพู ปลาปิรันยา และปลาอะราไพมา',
+                    'เป็นถิ่นอาศัยของชนเผ่าพื้นเมืองกว่า 400 ชนเผ่าที่ดำรงชีวิตกลมกลืนกับธรรมชาติมานานนับพันปี'
+                ]
+            },
+            {
+                id: 'thailand-forests',
+                tag: 'มรดกธรรมชาติของไทย',
+                title: 'ผืนป่าในประเทศไทย (Forests of Thailand)',
+                shortDesc: 'ผืนป่าเขตร้อนอันหลากหลายตั้งแต่ป่าดิบเขาภาคเหนือ ป่าเบญจพรรณภาคกลาง ไปจนถึงป่าดิบชื้นและป่าชายเลนภาคใต้',
+                image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80',
+                fallbackImage: 'https://placehold.co/800x500/40916c/ffffff?text=Forests+of+Thailand',
+                fullDesc: 'ประเทศไทยตั้งอยู่ในจุดบรรจบของเขตชีวภูมิศาสตร์สำคัญของเอเชีย ทำให้มีระบบนิเวศป่าไม้หลากหลายประเภท ทั้งป่าผลัดใบและป่าไม่ผลัดใบ และได้รับการขึ้นทะเบียนเป็นมรดกโลกทางธรรมชาติถึง 3 แห่ง ได้แก่ ทุ่งใหญ่-ห้วยขาแข้ง ดงพญาเย็น-เขาใหญ่ และแก่งกระจาน',
+                highlights: [
+                    'ผืนป่าตะวันตก (ทุ่งใหญ่นเรศวร-ห้วยขาแข้ง) เป็นแหล่งอนุรักษ์เสือโคร่งอินโดจีนที่สำคัญที่สุดแห่งหนึ่งของโลก',
+                    'อุทยานแห่งชาติเขาสก (ป่าฝนโบราณภาคใต้) มีอายุเก่าแก่กว่า 160 ล้านปี และมีดอกบัวผุดขนาดใหญ่ที่สุดในไทย',
+                    'ป่าชายเลนตามแนวชายฝั่งอ่าวไทยและอันดามันเป็นแหล่งอนุบาลสัตว์น้ำวัยอ่อนและปราการกันคลื่นลม'
+                ]
+            },
+            {
+                id: 'ocean',
+                tag: 'ห้วงมหาสมุทร',
+                title: 'มหาสมุทร (Ocean)',
+                shortDesc: 'ครอบคลุมพื้นที่กว่า 70% ของโลก ช่วยดูดซับความร้อนและผลิตออกซิเจนมากกว่า 50% ที่สิ่งมีชีวิตบนโลกใช้หายใจ',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80',
+                fallbackImage: 'https://placehold.co/800x500/1b4332/ffffff?text=Ocean',
+                fullDesc: 'มหาสมุทรคือหัวใจหลักในการควบคุมสภาพภูมิอากาศของโลก กระแสน้ำอุ่นและกระแสน้ำเย็นทำหน้าที่หมุนเวียนถ่ายเทพลังงานความร้อนไปทั่วทุกทวีป และเป็นเส้นเลือดใหญ่ของวัฏจักรน้ำบนโลกใบนี้',
+                highlights: [
+                    'แพลงก์ตอนพืชในมหาสมุทรผลิตออกซิเจนให้โลกมากกว่าป่าไม้บนบกทั้งหมดรวมกัน',
+                    'ดูดซับความร้อนส่วนเกินจากภาวะเรือนกระจกได้มากถึง 90% ช่วยชะลอภาวะโลกร้อน',
+                    'เป็นแหล่งโปรตีนหลักและหล่อเลี้ยงวิถีชีวิตของผู้คนกว่า 3 พันล้านคนทั่วโลก'
+                ]
+            },
+            {
+                id: 'deep-sea-reef',
+                tag: 'ใต้ท้องทะเล',
+                title: 'แนวปะการังและทะเลลึก (Coral Reefs & Deep Sea)',
+                shortDesc: 'อาณาจักรใต้ผืนน้ำตั้งแต่แนวปะการังสีสันสดใสไปจนถึงหุบเหวลึกที่สิ่งมีชีวิตเรืองแสงได้เองในความมืดมิด',
+                image: 'https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=800&q=80',
+                fallbackImage: 'https://placehold.co/800x500/0e7490/ffffff?text=Deep+Sea+%26+Reefs',
+                fullDesc: 'ใต้ท้องทะเลประกอบด้วยโลกสองขั้วที่น่าอัศจรรย์ คือ "แนวปะการังน้ำตื้น" ที่เป็นแหล่งอนุบาลสัตว์น้ำวัยอ่อนกว่า 1 ใน 4 ของสายพันธุ์ในทะเล และ "ห้วงทะเลลึก" ที่มีปล่องน้ำร้อนใต้สมุทรซึ่งหล่อเลี้ยงสิ่งมีชีวิตได้โดยไม่ต้องพึ่งพาแสงอาทิตย์',
+                highlights: [
+                    'แนวปะการังช่วยลดแรงปะทะของคลื่นสึนามิและพายุชายฝั่งได้มากถึง 97% เปรียบเสมือนกำแพงธรรมชาติ',
+                    'สิ่งมีชีวิตใต้ทะเลลึกกว่า 75% สามารถสร้างแสงชีวภาพ (Bioluminescence) เพื่อสื่อสาร ล่อเหยื่อ และพรางตัว',
+                    'ปล่องน้ำร้อนใต้สมุทร (Hydrothermal Vents) มีจุลินทรีย์ที่สังเคราะห์พลังงานจากแร่ธาตุแทนแสงอาทิตย์'
+                ]
+            },
+            {
+                id: 'mountains',
+                tag: 'ยอดเขาสูง',
+                title: 'เทือกเขาสูง (Mountains)',
+                shortDesc: 'แหล่งต้นน้ำลำธารที่สำคัญของมนุษยชาติ ทำหน้าที่กักเก็บน้ำในรูปหิมะและธารน้ำแข็ง ก่อนละลายหล่อเลี้ยงพื้นที่ราบลุ่ม',
+                image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+                fallbackImage: 'https://placehold.co/800x500/40916c/ffffff?text=Mountains',
+                fullDesc: 'เทือกเขาสูงครอบคลุมพื้นที่ประมาณ 1 ใน 4 ของพื้นดินทั้งหมดบนโลก และได้รับฉายาว่าเป็น "หอคอยน้ำของโลก" (Water Towers of the World) เนื่องจากเป็นจุดกำเนิดของแม่น้ำสายหลักเกือบทุกสายที่หล่อเลี้ยงอารยธรรมมนุษย์',
+                highlights: [
+                    'หล่อเลี้ยงน้ำจืดสะอาดให้กับประชากรโลกมากกว่าครึ่งหนึ่งในการอุปโภคบริโภคและการเกษตร',
+                    'มีสภาพอากาศแปรเปลี่ยนตามระดับความสูง ทำให้เกิดระบบนิเวศเฉพาะถิ่นที่หาชมได้ยาก',
+                    'เป็นปราการธรรมชาติที่ช่วยชะลอความรุนแรงของลมพายุและกำหนดทิศทางลมมรสุม'
+                ]
+            },
+            {
+                id: 'desert',
+                tag: 'ดินแดนแห้งแล้ง',
+                title: 'ทะเลทราย (Desert)',
+                shortDesc: 'ระบบนิเวศสุดขั้วที่มีความงดงามเฉพาะตัว เต็มไปด้วยสิ่งมีชีวิตที่วิวัฒนาการการปรับตัวเพื่อเอาชีวิตรอดได้อย่างน่าทึ่ง',
+                image: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80',
+                fallbackImage: 'https://placehold.co/800x500/9c6644/ffffff?text=Desert',
+                fullDesc: 'ทะเลทรายครอบคลุมพื้นที่ประมาณ 1 ใน 5 ของพื้นดินทั่วโลก แม้จะมีปริมาณน้ำฝนน้อยมากและอุณหภูมิแตกต่างกันสุดขั้วระหว่างกลางวันกับกลางคืน แต่ทะเลทรายกลับมีบทบาทสำคัญต่อแร่ธาตุและสมดุลพลังงานของโลก',
+                highlights: [
+                    'ฝุ่นแร่ธาตุที่ลมพัดพาจากทะเลทรายซาฮาราข้ามมหาสมุทร ช่วยเติมปุ๋ยฟอสฟอรัสให้ป่าแอมะซอน',
+                    'พืชและสัตว์ทะเลทรายมีกลไกการกักเก็บน้ำและลดการสูญเสียน้ำที่เป็นต้นแบบทางชีววิศวกรรม',
+                    'เป็นแหล่งสะสมแร่ธาตุสำคัญและเป็นพื้นที่ที่มีศักยภาพสูงสุดในการผลิตพลังงานแสงอาทิตย์'
+                ]
+            }
+        ];
+
+        // ข้อมูลระดับความลึกของมหาสมุทรทั้ง 4 โซน (Ocean Depth Zones)
+        const oceanZonesData = [
+            {
+                id: 'sunlight',
+                tabTitle: '1. เขตแสงส่องถึง',
+                depthShort: '0 - 200 ม.',
+                engName: 'Epipelagic Zone (Sunlight Zone)',
+                title: 'เขตแสงสว่างส่องถึง (Sunlight Zone)',
+                lightStatus: '☀️ แสงสว่างเต็มที่',
+                depthStat: '0 – 200 เมตร',
+                tempStat: '15°C ถึง 30°C',
+                pressureStat: '1 – 20 บรรยากาศ',
+                image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/0284c7/ffffff?text=Sunlight+Zone',
+                desc: 'เป็นชั้นผิวมหาสมุทรที่แสงอาทิตย์ส่องลงมาถึงอย่างเต็มที่ ทำให้พืชทะเลและแพลงก์ตอนพืชสามารถสังเคราะห์แสงได้ เป็นโซนที่มีความอุดมสมบูรณ์และมีสิ่งมีชีวิตอาศัยอยู่หนาแน่นที่สุดถึง 90% ของสัตว์ทะเลทั้งหมด',
+                creatures: ['ปะการังหลากสี', 'เต่าทะเล', 'โลมาและวาฬ', 'ปลากระเบนราหู', 'แพลงก์ตอนพืช']
+            },
+            {
+                id: 'twilight',
+                tabTitle: '2. เขตสนธยา',
+                depthShort: '200 - 1,000 ม.',
+                engName: 'Mesopelagic Zone (Twilight Zone)',
+                title: 'เขตสนธยา (Twilight Zone)',
+                lightStatus: '🌗 แสงสลัวเลือนราง',
+                depthStat: '200 – 1,000 เมตร',
+                tempStat: '4°C ถึง 15°C',
+                pressureStat: '20 – 100 บรรยากาศ',
+                image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/0369a1/ffffff?text=Twilight+Zone',
+                desc: 'แสงอาทิตย์ส่องลงมาถึงเพียงน้อยนิดจนพืชไม่สามารถสังเคราะห์แสงได้ อุณหภูมิลดต่ำลงอย่างรวดเร็ว สัตว์ในเขตนี้มักมีดวงตาขนาดใหญ่เพื่อรับแสงอันน้อยนิด และหลายชนิดเริ่มมีอวัยวะเรืองแสงเพื่อพรางตัวจากผู้ล่าด้านล่าง',
+                creatures: ['หมึกยักษ์', 'ปลาตะเกียง (Lanternfish)', 'แมงกะพรุนเรืองแสง', 'ปลาขวานเงิน', 'วาฬสเปิร์ม (ดำลงมาล่าเหยื่อ)']
+            },
+            {
+                id: 'midnight',
+                tabTitle: '3. เขตมืดมิด',
+                depthShort: '1,000 - 4,000 ม.',
+                engName: 'Bathypelagic Zone (Midnight Zone)',
+                title: 'เขตมืดมิด (Midnight Zone)',
+                lightStatus: '🌑 มืดสนิท 100%',
+                depthStat: '1,000 – 4,000 เมตร',
+                tempStat: 'ประมาณ 2°C – 4°C',
+                pressureStat: '100 – 400 บรรยากาศ',
+                image: 'https://images.unsplash.com/photo-1551244072-5d12893278ab?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/0c4a6e/ffffff?text=Midnight+Zone',
+                desc: 'ไม่มีแสงอาทิตย์ส่องลงมาถึงเลยแม้แต่น้อย แสงสว่างเพียงหนึ่งเดียวในโลกใบนี้เกิดจากปฏิกิริยาเรืองแสงชีวภาพ (Bioluminescence) ของสิ่งมีชีวิตเอง สัตว์ส่วนใหญ่เคลื่อนไหวช้าเพื่อประหยัดพลังงานและมีขากรรไกรขนาดใหญ่',
+                creatures: ['ปลาตกเบ็ด (Anglerfish)', 'หมึกแวมไพร์', 'ปลาไหลกัลเปอร์ (Gulper Eel)', 'ปลิงทะเลน้ำลึก', 'ฉลามครุย']
+            },
+            {
+                id: 'abyssal',
+                tabTitle: '4. เขตร่องลึกก้นสมุทร',
+                depthShort: '4,000 - 11,000 ม.',
+                engName: 'Abyssal & Hadal Zone',
+                title: 'เขตร่องลึกก้นสมุทร (Abyssal & Hadal Zone)',
+                lightStatus: '🌌 มืดมิดและเย็นจัด',
+                depthStat: '4,000 – 11,000 เมตร',
+                tempStat: '0°C ถึง 2°C',
+                pressureStat: 'มากกว่า 1,000 บรรยากาศ',
+                image: 'https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/082f49/ffffff?text=Abyssal+%26+Hadal+Zone',
+                desc: 'พื้นที่ที่ลึกที่สุดในโลก เช่น ร่องลึกก้นสมุทรมาเรียนา (Mariana Trench) แรงดันน้ำมหาศาลเทียบเท่าช้างนับร้อยเชือกยืนทับบนพื้นที่เล็กๆ สิ่งมีชีวิตที่นี่ปรับตัวโดยไม่มีช่องว่างอากาศในร่างกายและพึ่งพาแร่ธาตุจากปล่องน้ำร้อนใต้สมุทร',
+                creatures: ['ปลาสเนลฟิช (Hadal Snailfish)', 'แอมฟิพอดยักษ์', 'หนอนท่อยักษ์ปล่องน้ำร้อน', 'หมึกดัมโบ้ (Dumbo Octopus)', 'จุลินทรีย์ทนแรงดันสูง']
+            }
+        ];
+
+        // รายการข้อเท็จจริงน่ารู้ (ปรับภาษาให้สละสลวยและเพิ่มข้อมูลป่าแอมะซอนกับป่าไทย)
+        const funFacts = [
+            'ต้นไม้ใหญ่เพียง 1 ต้น สามารถดูดซับก๊าซคาร์บอนไดออกไซด์ได้เฉลี่ย 9-15 กิโลกรัมต่อปี และช่วยลดอุณหภูมิรอบๆ ตัวมันได้มากถึง 2-4 องศาเซลเซียส',
+            'แนวปะการังครอบคลุมพื้นที่ไม่ถึง 1% ของพื้นมหาสมุทรทั้งหมด แต่กลับเป็นที่อยู่อาศัยและแหล่งอนุบาลของสิ่งมีชีวิตใต้ทะเลถึง 25%',
+            'พื้นที่ชุ่มน้ำ (Wetlands) เช่น ป่าชายเลนและพรุ สามารถกักเก็บคาร์บอนได้มากกว่าป่าไม้ทั่วไปถึง 3-5 เท่าต่อหน่วยพื้นที่',
+            'ผึ้งและแมลงผสมเกสรมีส่วนช่วยในการผลิตอาหารกว่า 75% ของพืชผลทางการเกษตรทั้งหมดที่มนุษย์บริโภคทั่วโลก',
+            'ป่าแอมะซอนมีขนาดใหญ่จนสามารถสร้างสภาพอากาศและเมฆฝนของตัวเองได้ ผ่านกระบวนการคายน้ำของต้นไม้กว่า 3.9 แสนล้านต้น จนเกิดเป็น "แม่น้ำลอยฟ้า"',
+            'อุทยานแห่งชาติเขาสกในภาคใต้ของไทย เป็นผืนป่าฝนเขตร้อนที่เก่าแก่ที่สุดแห่งหนึ่งของโลก โดยมีอายุยาวนานกว่า 160 ล้านปี เก่าแก่กว่าป่าแอมะซอนเสียอีก',
+            'เขตรักษาพันธุ์สัตว์ป่าห้วยขาแข้งและทุ่งใหญ่นเรศวรของไทย เป็นหนึ่งในผืนป่าที่ยังคงมีประชากรเสือโคร่งตามธรรมชาติอาศัยอยู่หนาแน่นที่สุดในเอเชียตะวันออกเฉียงใต้',
+            'ในทะเลทรายอาตากามา (Atacama) ประเทศชิลี บางพื้นที่ไม่มีฝนตกเลยนานนับร้อยปี แต่สิ่งมีชีวิตขนาดเล็กสามารถดึงความชื้นจากหมอกทะเลมาดำรงชีพได้',
+            'ร่องลึกก้นสมุทรมาเรียนา (Mariana Trench) มีความลึกเกือบ 11,000 เมตร ซึ่งลึกยิ่งกว่าความสูงของยอดเขาเอเวอเรสต์หากนำมาวางคว่ำลงในมหาสมุทร',
+            'หัวใจของวาฬสีน้ำเงินมีขนาดใหญ่พอๆ กับรถยนต์ขนาดเล็ก และเสียงร้องของมันสามารถเดินทางใต้น้ำได้ไกลกว่า 1,600 กิโลเมตร',
+            'หมึกยักษ์ (Octopus) มีหัวใจถึง 3 ดวง มีสมอง 9 ส่วน และมีเลือดสีฟ้าเนื่องจากใช้ทองแดงเป็นส่วนประกอบในการลำเลียงออกซิเจนแทนธาตุเหล็ก',
+            'นกเงือกในผืนป่าของไทยได้รับฉายาว่า "นักปลูกป่าแห่งพงไพร" เพราะสามารถบินนำเมล็ดพันธุ์ไม้ใหญ่ไปกระจายได้ไกลหลายสิบกิโลเมตร'
+        ];
+
+        // 1. สร้างการ์ดระบบนิเวศลงในหน้าเว็บ
+        const cardsContainer = document.getElementById('cards-container');
+        ecosystemsData.forEach((item) => {
+            const card = document.createElement('article');
+            card.className = 'group bg-white dark:bg-forest-800 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-forest-200/70 dark:border-forest-700/70 transition-all duration-300 transform hover:-translate-y-2 flex flex-col';
+            
+            card.innerHTML = `
+                <div class="relative h-52 overflow-hidden">
+                    <img src="${item.image}" 
+                         onerror="this.src='${item.fallbackImage}'"
+                         alt="${item.title}" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60"></div>
+                    <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-white/95 dark:bg-forest-900/95 text-forest-800 dark:text-forest-100 text-xs font-semibold shadow-sm backdrop-blur-sm">
+                        ${item.tag}
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-forest-800 dark:text-forest-100 mb-3 group-hover:text-forest-600 dark:group-hover:text-forest-300 transition-colors">
+                            ${item.title}
+                        </h3>
+                        <p class="text-forest-700/85 dark:text-forest-200/85 text-sm leading-relaxed mb-6 font-light">
+                            ${item.shortDesc}
+                        </p>
+                    </div>
+                    <button type="button" 
+                            data-id="${item.id}" 
+                            class="open-modal-btn w-full py-3 px-4 rounded-2xl bg-forest-100 hover:bg-forest-700 dark:bg-forest-700/70 dark:hover:bg-forest-500 text-forest-800 hover:text-white dark:text-forest-100 dark:hover:text-forest-950 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>อ่านรายละเอียดเพิ่มเติม</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            cardsContainer.appendChild(card);
+        });
+
+        // 2. ระบบสลับโหมดกลางวัน / กลางคืน พร้อมบันทึกค่าลง localStorage
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const themeText = document.getElementById('theme-text');
+        const htmlElement = document.documentElement;
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                htmlElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                themeText.textContent = 'โหมดกลางวัน';
+            } else {
+                htmlElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                themeText.textContent = 'โหมดกลางคืน';
+            }
+        }
+
+        // โหลดค่าธีมที่บันทึกไว้ใน localStorage (หากไม่มีให้ตรวจสอบจากระบบปฏิบัติการ)
+        try {
+            const savedTheme = localStorage.getItem('natureWondersTheme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(savedTheme ? savedTheme === 'dark' : systemPrefersDark);
+        } catch (e) {
+            applyTheme(false);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isCurrentlyDark = htmlElement.classList.contains('dark');
+            const nextIsDark = !isCurrentlyDark;
+            applyTheme(nextIsDark);
+            try {
+                localStorage.setItem('natureWondersTheme', nextIsDark ? 'dark' : 'light');
+            } catch (e) {
+                // รองรับกรณีเบราว์เซอร์ปิดกั้น localStorage
+            }
+        });
+
+        // 3. ระบบหน้าต่างป๊อปอัป (Modal) แสดงรายละเอียดเชิงลึก
+        const modal = document.getElementById('detail-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const closeModalTop = document.getElementById('close-modal-top');
+        const closeModalBottom = document.getElementById('close-modal-bottom');
+
+        const modalImg = document.getElementById('modal-img');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalHighlights = document.getElementById('modal-highlights');
+
+        function openModal(ecosystemId) {
+            const data = ecosystemsData.find(item => item.id === ecosystemId);
+            if (!data) return;
+
+            modalImg.src = data.image;
+            modalImg.onerror = () => { modalImg.src = data.fallbackImage; };
+            modalImg.alt = data.title;
+            modalTag.textContent = data.tag;
+            modalTitle.textContent = data.title;
+            modalDesc.textContent = data.fullDesc;
+
+            modalHighlights.innerHTML = data.highlights.map(point => `
+                <li class="flex items-start gap-3">
+                    <span class="w-5 h-5 rounded-full bg-forest-500/20 text-forest-600 dark:text-forest-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                    <span class="leading-relaxed">${point}</span>
+                </li>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.open-modal-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                openModal(btn.getAttribute('data-id'));
+            });
+        });
+
+        closeModalTop.addEventListener('click', closeModal);
+        closeModalBottom.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // 4. ระบบสุ่มข้อเท็จจริงน่ารู้แบบไม่ซ้ำข้อเดิม
+        let currentFactIndex = 0;
+        const factText = document.getElementById('fact-text');
+        const nextFactBtn = document.getElementById('next-fact-btn');
+        const refreshIcon = document.getElementById('refresh-icon');
+        let rotationDeg = 0;
+
+        factText.style.transition = 'opacity 0.2s ease';
+
+        nextFactBtn.addEventListener('click', () => {
+            // หมุนไอคอนปุ่มเพื่อความสวยงาม
+            rotationDeg += 360;
+            refreshIcon.style.transform = `rotate(${rotationDeg}deg)`;
+
+            // สุ่ม Index ใหม่ที่ไม่ซ้ำกับข้อปัจจุบัน
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * funFacts.length);
+            } while (randomIndex === currentFactIndex && funFacts.length > 1);
+            
+            currentFactIndex = randomIndex;
+            factText.style.opacity = '0';
+            setTimeout(() => {
+                factText.textContent = funFacts[currentFactIndex];
+                factText.style.opacity = '1';
+            }, 180);
+        });
+
+        // 5. ระบบอินเทอร์แอคทีฟสำรวจความลึกของมหาสมุทร (Ocean Depth Zones)
+        const zoneTabsContainer = document.getElementById('ocean-zone-tabs');
+        const zoneImg = document.getElementById('zone-img');
+        const zoneDepthBadge = document.getElementById('zone-depth-badge');
+        const zoneLightBadge = document.getElementById('zone-light-badge');
+        const zoneEngName = document.getElementById('zone-eng-name');
+        const zoneTitle = document.getElementById('zone-title');
+        const zoneDesc = document.getElementById('zone-desc');
+        const zoneDepthStat = document.getElementById('zone-depth-stat');
+        const zoneTempStat = document.getElementById('zone-temp-stat');
+        const zonePressureStat = document.getElementById('zone-pressure-stat');
+        const zoneCreatures = document.getElementById('zone-creatures');
+
+        function renderOceanZone(zoneId) {
+            const zone = oceanZonesData.find(z => z.id === zoneId) || oceanZonesData[0];
+
+            // อัปเดตสถานะปุ่มแท็บที่ถูกเลือก
+            document.querySelectorAll('.ocean-zone-tab').forEach(tab => {
+                const isActive = tab.getAttribute('data-zone-id') === zone.id;
+                if (isActive) {
+                    tab.className = 'ocean-zone-tab text-left p-3.5 sm:p-4 rounded-2xl bg-cyan-500 text-sky-950 font-bold shadow-lg shadow-cyan-500/25 border border-cyan-300 transition-all cursor-pointer transform -translate-y-0.5';
+                } else {
+                    tab.className = 'ocean-zone-tab text-left p-3.5 sm:p-4 rounded-2xl bg-white/5 hover:bg-white/10 text-cyan-100 font-medium border border-cyan-800/60 transition-all cursor-pointer';
+                }
+            });
+
+            // อัปเดตข้อมูลรายละเอียดของชั้นความลึก
+            zoneImg.src = zone.image;
+            zoneImg.onerror = () => { zoneImg.src = zone.fallbackImage; };
+            zoneImg.alt = zone.title;
+            zoneDepthBadge.textContent = zone.depthShort;
+            zoneLightBadge.textContent = zone.lightStatus;
+            zoneEngName.textContent = zone.engName;
+            zoneTitle.textContent = zone.title;
+            zoneDesc.textContent = zone.desc;
+            zoneDepthStat.textContent = zone.depthStat;
+            zoneTempStat.textContent = zone.tempStat;
+            zonePressureStat.textContent = zone.pressureStat;
+
+            zoneCreatures.innerHTML = zone.creatures.map(creature => `
+                <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-100 text-xs sm:text-sm font-medium">
+                    ${creature}
+                </span>
+            `).join('');
+        }
+
+        // สร้างปุ่มแท็บเลือกชั้นความลึก
+        oceanZonesData.forEach(zone => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-zone-id', zone.id);
+            btn.innerHTML = `
+                <span class="block text-sm sm:text-base leading-snug">${zone.tabTitle}</span>
+                <span class="block text-xs opacity-80 mt-0.5 font-normal">ความลึก ${zone.depthShort}</span>
+            `;
+            btn.addEventListener('click', () => renderOceanZone(zone.id));
+            zoneTabsContainer.appendChild(btn);
+        });
+
+        // แสดงผลชั้นแรก (เขตแสงสว่างส่องถึง) เป็นค่าเริ่มต้น
+        renderOceanZone('sunlight');
+    </script>
+</body>
+</html>
